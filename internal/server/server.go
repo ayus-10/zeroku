@@ -62,7 +62,7 @@ func NewServer() *http.Server {
 
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 	defer cancel()
-	if err := router.Ensure(ctx, Routes(store.List())); err != nil {
+	if err := router.Ensure(ctx, store.List()); err != nil {
 		log.Fatalf("failed to start proxy: %v", err)
 	}
 

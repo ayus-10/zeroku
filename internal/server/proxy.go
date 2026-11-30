@@ -22,18 +22,10 @@ func (NoopRouter) Sync(ctx context.Context, apps []state.App) error {
 	return nil
 }
 
-func Routes(apps []state.App) []state.App {
-	out := make([]state.App, 0, len(apps))
-	for _, a := range apps {
-		out = append(out, a)
-	}
-	return out
-}
-
 func (s *Server) syncProxy(ctx context.Context) error {
 	s.proxyMu.Lock()
 	defer s.proxyMu.Unlock()
-	return s.router.Sync(ctx, Routes(s.store.List()))
+	return s.router.Sync(ctx, s.store.List())
 }
 
 func (s *Server) appURL(name string) string {
